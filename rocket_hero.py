@@ -1,4 +1,4 @@
-from abc import ABC, abstractmethod
+import random
 
 # Personagem: classe mãe 
 class Personagem:
@@ -20,7 +20,7 @@ class Personagem:
         return f"Nome: {self.get_nome()}\nVida: {self.get_vida()}\nNível: {self.get_nivel()}\n"
     
     def atacar(self, alvo):
-        dano = self.__nivel * 2.25
+        dano = random.randint(self.get_nivel(), self.get_nivel() * 2)
         alvo.receber_ataque(dano)
         print(f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!\n")
 
@@ -42,7 +42,7 @@ class Heroi(Personagem):
         return f"{super().exibir_detalhes()}Habilidade: {self.get_habilidade()}\n"
     
     def ataque_especial(self, alvo):
-        dano = self.get_nivel() * 3
+        dano = random.randint(self.get_nivel() * 2, self.get_nivel() * 4)
         alvo.receber_ataque(dano)
         print(f"{self.get_nome()} utilizou o ataque especial {self.get_habilidade()} em {alvo.get_nome()} e causou {dano} de dano!\n")
 
@@ -62,7 +62,7 @@ class Jogo:
     """ Classe orquestradora do jogo"""
     def __init__(self):
         self.heroi = Heroi("Hero", 100, 5, "Super Força")
-        self.inimigo = Inimigo("Morcego", 90, 4, "Voador")
+        self.inimigo = Inimigo("Morcego", 100, 5, "Voador")
 
     def inicia_batalha(self):
         """Gerir a batalha em turnos"""
