@@ -40,6 +40,11 @@ class Heroi(Personagem):
 
     def exibir_detalhes(self):
         return f"{super().exibir_detalhes()}Habilidade: {self.get_habilidade()}\n"
+    
+    def ataque_especial(self, alvo):
+        dano = self.get_nivel() * 3
+        alvo.receber_ataque(dano)
+        print(f"{self.get_nome()} utilizou o ataque especial {self.get_habilidade()} em {alvo.get_nome()} e causou {dano} de dano!\n")
 
 # Inimigo: adversário do usuário  
 class Inimigo(Personagem):
@@ -57,7 +62,7 @@ class Jogo:
     """ Classe orquestradora do jogo"""
     def __init__(self):
         self.heroi = Heroi("Hero", 100, 5, "Super Força")
-        self.inimigo = Inimigo("Morcego", 50, 3, "Voador")
+        self.inimigo = Inimigo("Morcego", 90, 4, "Voador")
 
     def inicia_batalha(self):
         """Gerir a batalha em turnos"""
@@ -71,13 +76,19 @@ class Jogo:
 
             if(escolha == "1"):
                 self.heroi.atacar(self.inimigo)
+            elif escolha == "2":
+                self.heroi.ataque_especial(self.inimigo)
             else:
                 print("Escolha inválida! Escolha novamente.\n")
+
+            if self.inimigo.get_vida():
+                self.inimigo.atacar(self.heroi)
 
         if(self.heroi.get_vida() > 0):
             print("Parabéns, você venceu a batalha! :)\n")
         else: 
             print("Você foi derrotado! :(\n")
+
 # Inicia a batalha 
 jogo = Jogo()
 jogo.inicia_batalha()
