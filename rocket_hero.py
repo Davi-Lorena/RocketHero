@@ -18,6 +18,16 @@ class Personagem:
     
     def exibir_detalhes(self):
         return f"Nome: {self.get_nome()}\nVida: {self.get_vida()}\nNível: {self.get_nivel()}\n"
+    
+    def atacar(self, alvo):
+        dano = self.__nivel * 2.25
+        alvo.receber_ataque(dano)
+        print(f"{self.get_nome()} atacou {alvo.get_nome()} e causou {dano} de dano!\n")
+
+    def receber_ataque(self, dano): 
+        self.__vida -= dano
+        if self.__vida <= 0: 
+            self.__vida = 0
 
 # Herói: controlado pelo usuário 
 class Heroi(Personagem):
@@ -59,6 +69,15 @@ class Jogo:
             input("Pressione Enter para atacar...\n")
             escolha = input("Escolha:\n1 - Ataque Normal\n2 - Ataque Especial\n")
 
+            if(escolha == "1"):
+                self.heroi.atacar(self.inimigo)
+            else:
+                print("Escolha inválida! Escolha novamente.\n")
+
+        if(self.heroi.get_vida() > 0):
+            print("Parabéns, você venceu a batalha! :)\n")
+        else: 
+            print("Você foi derrotado! :(\n")
 # Inicia a batalha 
 jogo = Jogo()
 jogo.inicia_batalha()
