@@ -43,3 +43,22 @@ class Inimigo(Personagem):
     def exibir_detalhes(self):
         return f"{super().exibir_detalhes()}Tipo: {self.get_tipo()}\n"
     
+class Jogo:
+    """ Classe orquestradora do jogo"""
+    def __init__(self):
+        self.heroi = Heroi("Hero", 100, 5, "Super Força")
+        self.inimigo = Inimigo("Morcego", 50, 3, "Voador")
+
+    def inicia_batalha(self):
+        """Gerir a batalha em turnos"""
+        print("Iniciando batalha!")
+        while self.heroi.get_vida() and self.inimigo.get_vida():
+            print("\nDetalhes dos personagens:")
+            print(self.heroi.exibir_detalhes())
+            print(self.inimigo.exibir_detalhes())
+            input("Pressione Enter para atacar...\n")
+            escolha = input("Escolha:\n1 - Ataque Normal\n2 - Ataque Especial\n")
+
+# Inicia a batalha 
+jogo = Jogo()
+jogo.inicia_batalha()
